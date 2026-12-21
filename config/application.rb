@@ -29,7 +29,7 @@ module TheSimpleReader
       Rails::Html::Sanitizer.safe_list_sanitizer.allowed_tags +
       ['video', 'iframe']
 
-    # Use Sidekiq to run queued jobs.
-    config.active_job.queue_adapter = :sidekiq
+    # Use Solid Queue (backed by the app's own database) to run queued jobs.
+    config.active_job.queue_adapter = :solid_queue
   end
 end

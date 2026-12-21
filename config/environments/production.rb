@@ -56,8 +56,8 @@ Rails.application.configure do
   # Use a different cache store in production.
   # config.cache_store = :mem_cache_store
 
-  # Use a real queuing backend for Active Job (and separate queues per environment).
-  # config.active_job.queue_adapter     = :resque
+  # Active Job uses Solid Queue (set in config/application.rb). Its tables live in
+  # the app's own database, so no separate `queue` database is configured here.
   # config.active_job.queue_name_prefix = "the_simple_reader_production"
 
   config.action_mailer.perform_caching = false

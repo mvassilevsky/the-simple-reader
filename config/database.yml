@@ -84,6 +84,9 @@ test:
 #
 production:
   <<: *default
+  # Solid Queue runs inside Puma here (see config/puma.rb), so its worker, dispatcher
+  # and scheduler threads need connections on top of Puma's request threads.
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 }.to_i + 10 %>
   database: the_simple_reader_production
   username: the_simple_reader
   password: <%= ENV['THE_SIMPLE_READER_DATABASE_PASSWORD'] %>

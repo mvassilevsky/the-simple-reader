@@ -21,12 +21,10 @@ gem 'bootsnap', require: false
 gem 'devise'
 gem 'feedjira'
 gem 'httparty'
-gem 'sidekiq'
-gem 'sidekiq-scheduler'
+# Database-backed Active Job backend with recurring tasks (no Redis needed)
+gem 'solid_queue'
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: %i[windows jruby]
-# Ruby's own Windows registry code loads fiddle, which leaves the default gems in Ruby 3.5
-gem 'fiddle', platforms: :windows
 # Pagy 5+ changed its API; the views and initializer use the 4.x API
 gem 'pagy', '~> 4.10'
 
