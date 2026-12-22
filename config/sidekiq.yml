@@ -1,4 +1,0 @@
-:schedule:
-  update_feeds_job:
-    every: '1h'
-    class: UpdateFeedsJob

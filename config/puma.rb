@@ -36,3 +36,12 @@ pidfile ENV.fetch("PIDFILE") { "tmp/pids/server.pid" }
 
 # Allow puma to be restarted by `rails restart` command.
 plugin :tmp_restart
+
+# Run Solid Queue's supervisor inside Puma when SOLID_QUEUE_IN_PUMA is set (it is on
+# Heroku), so background jobs need no separate worker dyno. Async mode runs the job
+# workers as threads in this process instead of forking extra processes, which keeps
+# memory within a single small dyno.
+if ENV["SOLID_QUEUE_IN_PUMA"]
+  plugin :solid_queue
+  solid_queue_mode :async
+end
